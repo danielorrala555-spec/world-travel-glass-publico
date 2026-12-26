@@ -1,0 +1,33 @@
+ANDES TRAVEL PÚBLICO V1 — DEMOSTRACIÓN INDEPENDIENTE
+26 de diciembre de 2026
+
+INSTALACIÓN
+1. Descomprimir el ZIP en una carpeta nueva; no sustituir el repositorio de AndesTravel principal.
+2. Crear un repositorio y un proyecto Vercel independientes. Subir el contenido de la carpeta que contiene index.html, admin.html y multimedia/. Usar un proyecto estático, sin comando de compilación.
+3. Para probar en la Mac: abrir esa carpeta con VS Code y Live Server (o ejecutar python3 -m http.server 8000 y abrir http://localhost:8000). No abrir directamente con file://.
+4. Abrir index.html. El botón Probar panel abre admin.html. Ingresar con micuentadepruebas555@gmail.com y su contraseña de demostración ya configurada en Supabase.
+5. No ejecutar SQL ni cambiar la URL/clave pública del proyecto. No introducir la contraseña del administrador real en esta versión. No se incluye ninguna contraseña.
+
+COMPORTAMIENTO
+- Datos publicados: lectura a través de la API REST de Supabase con la clave publicable original, en contexto anónimo. No se solicita contenido privado/inactivo ni se utiliza service_role.
+- Login: verifica la cuenta de demostración por correo y UID mediante Supabase Auth; no conserva el token ni lo utiliza en las consultas. SessionStorage conserva solo una marca de entrada en la pestaña. Esa marca es una comodidad de la interfaz, no una frontera de seguridad. Cerrar sesión no borra las modificaciones.
+- Datos y archivos editados: guardado en IndexedDB del navegador, por origen (dominio/protocolo/puerto). Las imágenes y videos se conservan como blobs, con referencias locales persistentes; se aceptan imágenes JPEG, PNG, WebP, GIF en los campos apropiados, y MP4/WebM en portada, con un límite de 5 MiB por archivo nuevo.
+- LocalStorage solo se utiliza para avisar a otras pestañas de cambios; no contiene contraseñas ni tokens.
+- Tras abrir la web, al recuperar el foco, volver la conexión y aproximadamente cada minuto mientras la pestaña está visible, se actualiza la información de Supabase. El panel ofrece «Actualizar datos del principal». Los campos modificados localmente prevalecen sobre los mismos campos remotos, pero los demás campos reciben las novedades. Los registros nuevos del principal se incorporan. Los registros que el principal deje de publicar desaparecen (salvo creaciones exclusivamente locales). Contenido inactivo del servidor no está disponible para la demo: se respetan las políticas originales.
+- Toda operación del panel se realiza localmente. Cualquier edición de imágenes se aplica al registro al guardar: archivos preparados y luego cancelados permanecen almacenados hasta el restablecimiento, pero no aparecen en el sitio. La cuota local depende del navegador; no se garantiza la conservación si se borran datos del sitio o el navegador los elimina.
+- «Restablecer demostración» elimina las modificaciones y archivos locales y recupera la última versión publicada disponible; si no hay conexión, conserva la última copia descargada. Las actualizaciones de sincronización no sustituyen una copia completa por datos parciales. El caché solo almacena registros públicos; la visualización de originales remotos puede requerir conexión.
+- Se mantiene el fondo global de los dos temas y sus recursos incluidos en multimedia/. Los textos fijos del HTML original y las rutas de fondo global que no formaban parte del panel continúan siendo editables en código, no mediante el panel.
+- Los enlaces de WhatsApp, mapas y redes siguen siendo enlaces reales; visitar un enlace se mantiene como una acción explícita del usuario.
+
+SEGURIDAD
+- No se incluyen rutas de escritura remota de tablas ni Storage. Único POST remoto: autenticación de la cuenta demo. Todas las consultas de contenido son GET a ocho tablas permitidas.
+- La seguridad real frente a llamadas externas sigue siendo responsabilidad de las políticas RLS de Supabase y la función es_admin_turismo() ya actualizada por Daniel. Nunca conceder al usuario demo permisos administrativos. Mantener contraseñas del administrador real separadas y privadas. No publicar la contraseña demo hasta confirmar el inicio de sesión y las restricciones de Storage.
+- El proyecto principal y sus archivos no se modificaron. No se realizaron escrituras en Supabase.
+
+PRUEBAS REALIZADAS
+- Sintaxis de todos los archivos JavaScript: comprobada con node --check.
+- 13 grupos de pruebas de lógica automatizadas con API e IndexedDB simulados: autenticación permitida, datos iniciales, actualizaciones, mezcla remoto/local por campo, inserciones y restricciones, eliminación/referencias, bytes de imágenes y referencias, formato/tamaño, tema/video, dos perfiles simulados, recuperación offline, restablecimiento y métodos HTTP autorizados.
+- El navegador gráfico del entorno no estaba disponible. No se ejecutaron pruebas visuales reales, verificación de credenciales ni pruebas de API contra Supabase de producción.
+- Antes de publicar ampliamente: probar en Vercel con la cuenta demo real, editar texto y foto, recargar, abrir otro navegador privado y comprobar que no se alteró, verificar vista previa y tema, probar una actualización desde el principal, restablecer, confirmar que las escrituras directas de Storage (usando archivos desechables) son rechazadas y que la cuenta personal conserva acceso al principal.
+
+HISTORIAL-ORIGINAL.txt contiene las notas de la versión original, no las instrucciones de la versión pública.

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>AndesTravel | Administración de demostración</title>
+        <link rel="stylesheet" href="styles.css">
+        <link rel="stylesheet" href="admin.css?v=demo-1">
+    </head>
+    <body class="admin-site">
+        <header>
+            <strong class="brand">AndesTravel · Demostración</strong>
+            <div class="admin-header-actions"><button id="preview-open" type="button" hidden>Mostrar vista del sitio web ↗</button></div>
+        </header>
+        <section id="login">
+            <h2>Iniciar sesión</h2>
+            <p>Prueba el panel sin modificar la página original. Utiliza la cuenta de demostración.</p>
+            <form id="login-form" method="post">
+                <label>
+                    Correo
+                    <input type="email" name="email" value="micuentadepruebas555@gmail.com" autocomplete="username" required>
+                </label>
+                <label>
+                    Contraseña
+                    <input type="password" name="password" autocomplete="current-password" required>
+                </label>
+                <button>Ingresar</button>
+            </form>
+        </section>
+        <p id="status" role="status"></p>
+        <div id="panel" class="admin-layout" hidden>
+            <aside class="sidebar" id="menu"></aside>
+            <main class="workspace">
+                <div id="demo-actions" class="demo-actions" hidden>
+                    <p><strong>Modo demostración:</strong> los cambios se guardan únicamente en este navegador.</p>
+                    <button id="demo-sync" type="button">Actualizar datos del principal</button>
+                    <button id="demo-reset" type="button">Restablecer demostración</button>
+                </div>
+                <h2 id="heading"></h2>
+                <div id="records" class="records"></div>
+                <form id="editor" hidden></form>
+            </main>
+        </div>
+        <dialog id="preview-dialog" aria-label="Vista previa de la página pública"><div class="preview-banner">Vista previa · Cambios locales</div><iframe id="preview-frame" title="Vista previa de AndesTravel" src="about:blank"></iframe><button id="preview-close" type="button">← Volver al panel de administrador</button></dialog>
+        <script type="module">
+import('./admin.js?v=demo-1').catch(error => {
+  console.error('AndesTravel: error de inicialización', error);
+  document.getElementById('status').textContent = 'No se pudo iniciar AndesTravel: ' + error.message;
+});
+</script>
+    </body>
+</html>
